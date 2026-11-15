@@ -69,11 +69,6 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acce
 .lk.main:hover{background:#2b2823}
 .lk.main small{color:var(--field)}
 
-/* Conrad event, shown until the market closes on 25 December 2026 */
-.event{display:block;padding:20px;background:var(--field);color:var(--ink);text-decoration:none}
-.event .what{font-family:var(--serif);font-size:28px;line-height:1.1;letter-spacing:0}
-.event .where{font-size:15px;margin-top:8px;display:flex;justify-content:space-between;gap:12px;align-items:center}
-
 /* Ready packs: two photos, then each size asks on WhatsApp */
 .packs h2{font-size:28px;line-height:1.1;margin-bottom:6px}
 .packs > p{font-size:15px;color:var(--muted);margin-bottom:16px}
@@ -121,12 +116,6 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acce
     </a>
   </nav>
 
-  <a class="event" id="event" href="https://www.google.com/maps/search/?api=1&amp;query=Conrad%20Bali%2C%20Tanjung%20Benoa" target="_blank" rel="noopener">
-    <div class="what">Meet us at the Conrad Bali Festive Arcade</div>
-    <div class="where"><span>Conrad Bali, Tanjung Benoa</span>
-      <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></div>
-  </a>
-
   <section class="packs" aria-labelledby="packs-h">
     <h2 id="packs-h">Ready packs</h2>
     <p>Tap a size to ask what's ready this week.</p>
@@ -153,9 +142,5 @@ em.s{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--acce
   </footer>
 
 </main>
-<script>
-/* The Conrad card hides itself once the market is over (after 25 December 2026, Bali time). */
-(function(){var e=document.getElementById('event');if(e&&Date.now()>Date.parse('2026-12-26T00:00:00+08:00'))e.hidden=true;})();
-</script>
 </body>
 </html>
