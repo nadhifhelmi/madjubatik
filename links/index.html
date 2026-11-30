@@ -23,9 +23,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap">
 <style>
-/* Bougainvillea wall (chosen by the owner, Nov 2026): the whole page sits on a dense bougainvillea pattern, darkened
-   so cream text reads on it. No white card on top. Cream WhatsApp button, see-through glass buttons for the rest,
-   pale yellow for the one italic word. Square corners, like madjubatik.com. */
+/* Bougainvillea painting (the owner's own image, chosen 30 Nov 2026): it fills the screen and stays still while the
+   page scrolls over it, darkened so cream text reads on it. No white card on top. Cream WhatsApp button, see-through
+   glass buttons for the rest, pale yellow for the one italic word. Square corners, like madjubatik.com. */
 @font-face{font-family:"General Sans";src:url("/fonts/GeneralSans-Light.woff2") format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"General Sans";src:url("/fonts/GeneralSans-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"General Sans";src:url("/fonts/GeneralSans-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
@@ -40,7 +40,10 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;min-height:100vh;min-height:100svh;color:var(--text);font:400 17px/1.5 var(--sans);letter-spacing:-0.01em;-webkit-font-smoothing:antialiased;
-  background:linear-gradient(rgba(22,10,16,.5),rgba(22,10,16,.5)),url("/img/links/bougainvillea.webp") center top/520px 520px repeat,#2e1b22}
+  background:#2e1b22}
+/* A fixed layer instead of background-attachment:fixed, which iPhones ignore */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(22,10,16,.45),rgba(22,10,16,.45)),url("/img/links/bougainvillea-painting.webp") center/cover no-repeat}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 h1,h2{margin:0;font-weight:300;letter-spacing:-0.01em;text-wrap:balance;text-shadow:0 2px 12px rgba(0,0,0,.6)}
