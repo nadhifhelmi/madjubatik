@@ -208,6 +208,18 @@ html.js .rows li:not(.on) .desc{display:none}
   .bulk-pics img:nth-child(2){margin-top:40px}
 }
 
+/* ---------- Napkin boxes: a short silent loop beside the text ---------- */
+.nap{position:relative;z-index:2;background:var(--bg);padding-block:140px 40px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+.nap-text{grid-column:1 / span 5;display:flex;flex-direction:column;gap:20px}
+.nap-text h2{font-size:var(--s-head);line-height:1.05}
+.nap-fig{grid-column:7 / span 6;margin:0}
+.nap-fig video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--field)}
+@media (max-width:759px){
+  .nap{display:flex;flex-direction:column;gap:32px;padding-block:96px 24px}
+  .nap-fig{order:-1;width:100%}
+  .nap-text .btn{width:100%}
+}
+
 /* ---------- Ready packs: an offset gallery with the size chart ---------- */
 .packs{position:relative;z-index:2;background:var(--bg);padding-block:140px 160px}
 .packs-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-bottom:56px}
@@ -437,6 +449,19 @@ footer{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;mi
     </div>
   </section>
 
+  <!-- Napkin boxes -->
+  <section class="nap wrap" id="napkins" aria-labelledby="nap-h">
+    <div class="nap-text">
+      <h2 id="nap-h" class="rise">Napkin b<em class="s">o</em>xes</h2>
+      <p class="rise">Batik napkins, rolled and packed in a box covered in the same print. A ready-made gift from Bali.</p>
+      <p class="rise">There are many prints to choose from, so ask us which boxes are in the shop now.</p>
+      <p class="rise"><a class="btn wa" href="https://wa.me/6287862236936?text=Hi%20Madju%2C%20I%27d%20like%20to%20ask%20about%20the%20napkin%20boxes." target="_blank" rel="noopener">Ask about napkin boxes</a></p>
+    </div>
+    <figure class="nap-fig rise">
+      <video id="nap-v" muted loop playsinline controls preload="none" poster="img/napkin-boxes.webp" width="800" height="1000" aria-label="Batik napkin boxes: closed boxes in many prints, then open boxes with napkins rolled inside in the same print"><source src="img/napkin-boxes.mp4" type="video/mp4"></video>
+    </figure>
+  </section>
+
   <!-- Bulk orders -->
   <section class="bulk wrap" id="bulk" aria-labelledby="bulk-h">
     <div class="bulk-pics">
@@ -611,6 +636,13 @@ addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.run img')
     set(k);}
   addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(pick)},{passive:true});
 })();
+
+/* Napkin boxes: the loop loads and plays only while it is on screen. Reduced motion or data saver: it stays a
+   still picture with play controls. */
+(function(){const v=document.getElementById('nap-v');if(!v||!('IntersectionObserver' in window))return;
+  if(reduce||(navigator.connection&&navigator.connection.saveData))return;
+  v.controls=false;
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{v.controls=true})}else v.pause()}),{rootMargin:'200px 0px'}).observe(v);})();
 
 /* Visit: copy the address */
 (function(){const c=document.getElementById('v-copy'),addr='Madju Batik, Jl. Sulawesi No. 19, Dauh Puri Kangin, Denpasar Barat, Bali 80112';
