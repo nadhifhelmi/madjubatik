@@ -212,8 +212,9 @@ html.js .rows li:not(.on) .desc{display:none}
 .nap{position:relative;z-index:2;background:var(--bg);padding-block:140px 40px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
 .nap-text{grid-column:1 / span 5;display:flex;flex-direction:column;gap:20px}
 .nap-text h2{font-size:var(--s-head);line-height:1.05}
-.cat-link{color:var(--accent);font-weight:500;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;overflow-wrap:anywhere}
-.cat-link:hover{text-decoration-thickness:2.5px}
+.cat-link{color:var(--accent);font-weight:500;text-decoration:none;white-space:nowrap}
+.cat-link svg{display:inline-block;vertical-align:-1px;margin-left:3px}
+.cat-link:hover{color:#3d5299}
 .nap-fig{grid-column:7 / span 6;margin:0}
 .nap-fig video{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--field)}
 @media (max-width:759px){
@@ -456,7 +457,7 @@ footer{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;mi
     <div class="nap-text">
       <h2 id="nap-h" class="rise">Napkin b<em class="s">o</em>xes</h2>
       <p class="rise">Batik napkins, rolled and packed in a box covered in the same print. A ready-made gift from Bali.</p>
-      <p class="rise">Choose your print from the newest posts on <a class="cat-link" href="https://www.instagram.com/madjubatik_catalog/" target="_blank" rel="noopener">@madjubatik_catalog</a>. Pick one from the last week or two, as older prints usually sell out.</p>
+      <p class="rise">Choose your print from the newest posts on our Instagram catalog, <a class="cat-link" href="https://www.instagram.com/madjubatik_catalog/" target="_blank" rel="noopener" aria-label="@madjubatik_catalog on Instagram">@madjubatik_catalog<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>. Pick one from the last week or two, as older prints usually sell out.</p>
       <p class="rise">Then message us on WhatsApp with the print and how many boxes you need.</p>
       <p class="rise"><a class="btn wa" href="https://wa.me/6287862236936?text=Hi%20Madju%2C%20I%27d%20like%20to%20order%20napkin%20boxes%20in%20this%20print%20from%20your%20catalog%3A%20" target="_blank" rel="noopener">Order a napkin box</a></p>
     </div>
