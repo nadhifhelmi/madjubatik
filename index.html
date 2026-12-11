@@ -18,7 +18,7 @@
 <meta property="og:url" content="https://madjubatik.com/">
 <meta property="og:image" content="https://madjubatik.com/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Madju Batik", "alternateName": ["Madju Batik Bali", "Toko Madju", "Toko Maju", "Maju Batik", "Maju Batik Fabrics"], "description": "Batik fabric and quilt shop on Jalan Sulawesi, Denpasar, Bali. Cotton, rayon and rayon voile batik by the metre, plus precut quilting packs. Ships overseas by air or sea.", "url": "https://madjubatik.com/", "image": "https://madjubatik.com/img/og.jpg", "logo": "https://madjubatik.com/img/logo.png", "telephone": "+62 878-6223-6936", "address": {"@type": "PostalAddress", "streetAddress": "Jl. Sulawesi No.19, Dauh Puri Kangin", "addressLocality": "Denpasar", "addressRegion": "Bali", "postalCode": "80112", "addressCountry": "ID"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "17:00"}], "hasMap": "https://maps.app.goo.gl/hnqm9AmitU88s37z7", "sameAs": ["https://www.instagram.com/madjubatik", "https://www.instagram.com/madjubatik_catalog"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Store", "name": "Madju Batik", "alternateName": ["Madju Batik Bali", "Toko Madju", "Toko Maju", "Maju Batik", "Maju Batik Fabrics"], "description": "Batik fabric and quilt shop on Jalan Sulawesi, Denpasar, Bali. Cotton, rayon and rayon voile batik by the metre, plus precut quilting packs. Ships overseas by air or sea.", "url": "https://madjubatik.com/", "image": "https://madjubatik.com/img/og.jpg", "logo": "https://madjubatik.com/img/logo.png", "telephone": "+62 878-6223-6936", "paymentAccepted": "Cash, Bank transfer, Wise", "currenciesAccepted": "IDR", "knowsLanguage": ["id", "en"], "address": {"@type": "PostalAddress", "streetAddress": "Jl. Sulawesi No.19, Dauh Puri Kangin", "addressLocality": "Denpasar", "addressRegion": "Bali", "postalCode": "80112", "addressCountry": "ID"}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], "opens": "09:00", "closes": "17:00"}], "hasMap": "https://maps.app.goo.gl/hnqm9AmitU88s37z7", "sameAs": ["https://www.instagram.com/madjubatik", "https://www.instagram.com/madjubatik_catalog"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Madju Batik", "alternateName": ["Madju Batik Bali", "Maju Batik"], "url": "https://madjubatik.com/"}</script>
 <style>[hidden]{display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -291,6 +291,11 @@ html.js .rows li:not(.on) .desc{display:none}
 
 /* ---------- Questions ---------- */
 .faq{position:relative;z-index:2;background:var(--bg);padding-block:160px 0;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.faq-lang{display:contents}
+.lang-sw{display:inline-flex;align-self:flex-start;border:1px solid var(--ink)}
+.lang-sw button{font:500 var(--s-small) var(--sans);min-width:52px;min-height:40px;padding:8px 14px;background:transparent;border:0;color:var(--ink);cursor:pointer;transition:background-color .18s ease,color .18s ease}
+.lang-sw button[aria-pressed="true"]{background:var(--ink);color:var(--bg);cursor:default}
+.lang-sw button:not([aria-pressed="true"]):hover{background:var(--field)}
 .faq-head{grid-column:1 / span 5;display:flex;flex-direction:column;gap:20px}
 .faq-head h2{font-size:var(--s-display);line-height:.98}
 .faq-head p{font-size:var(--s-small);color:var(--muted)}
@@ -480,19 +485,44 @@ footer{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;mi
     </div>
   </section>
 
-  <!-- Questions -->
+  <!-- Questions: English first, with an EN / ID switch for the Indonesian version (both are in the page for search) -->
   <section class="faq wrap" id="questions" aria-labelledby="faq-h">
-    <div class="faq-head">
-      <h2 id="faq-h">Good to kn<em class="s">o</em>w</h2>
-      <p>Anything else? <a href="https://wa.me/6287862236936" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
+    <div class="faq-lang" data-lang="en">
+      <div class="faq-head">
+        <div class="lang-sw" role="group" aria-label="Language / Bahasa"><button type="button" data-to="en" aria-pressed="true">EN</button><button type="button" data-to="id" aria-pressed="false" lang="id">ID</button></div>
+        <h2 id="faq-h">Good to kn<em class="s">o</em>w</h2>
+        <p>Madju Batik (Toko Madju) is on Jl. Sulawesi No. 19, Denpasar, across from the Pasar Badung car park entrance. Anything else? <a href="https://wa.me/6287862236936" target="_blank" rel="noopener">Ask us on WhatsApp</a>.</p>
+      </div>
+      <dl class="faq-list">
+        <div><dt>What fabric do you sell?</dt> <dd>Batik cotton, batik rayon and rayon voile, sold by the metre and cut to the length you need. We also have packs for quilting and patchwork: strips (jelly rolls), squares, minis, fat quarters and scraps.</dd></div>
+        <div><dt>Can I use it for clothes?</dt> <dd>Yes. Batik cotton suits shirts and craft. Batik rayon drapes more and feels cool, so it's good for dresses, sarongs and loose summer clothes. We can also make ready-made clothes for you, with a minimum order quantity. <a href="https://wa.me/6287862236936?text=Hi%20Madju%2C%20I%27d%20like%20to%20ask%20about%20ready-made%20clothes." target="_blank" rel="noopener">Ask us on WhatsApp</a>.</dd></div>
+        <div><dt>Can't come to the shop?</dt> <dd>Order on WhatsApp at <a href="https://wa.me/6287862236936" target="_blank" rel="noopener">+62 878-6223-6936</a> or send us a DM on <a href="https://instagram.com/madjubatik" target="_blank" rel="noopener">Instagram @madjubatik</a>. Tell us what you're looking for and we'll send photos of what's in stock. Once it's paid, we send your order with Gojek or Grab.</dd></div>
+        <div><dt>How do I pay?</dt> <dd>In the shop, pay in cash or by bank transfer. WhatsApp orders are paid by bank transfer. From overseas, you can pay with Wise.</dd></div>
+        <div><dt>Do you ship overseas?</dt> <dd>Yes, by air or by sea. Sea is slower but costs less for big orders. Message us on WhatsApp with what you'd like and your country, and we'll send you a shipping quote.</dd></div>
+        <div><dt>How wide is the fabric?</dt> <dd>Batik cotton and batik rayon are 112–115&nbsp;cm wide. Rayon voile is 140&nbsp;cm wide.</dd></div>
+        <div><dt>Can I order in bulk?</dt> <dd>Yes, from 45 metres per print. Choose from the sample books in the shop, or ask us for photos of prints on WhatsApp.</dd></div>
+        <div><dt>When are you open?</dt> <dd>Monday to Saturday, 09.00–17.00. Closed on Sunday. We may close on public and religious holidays, so <a href="https://maps.app.goo.gl/hnqm9AmitU88s37z7" target="_blank" rel="noopener">check Google Maps</a> before you come.</dd></div>
+        <div><dt>Can I bargain?</dt> <dd>Our prices are fixed, so there's no need to bargain.</dd></div>
+      </dl>
     </div>
-    <dl class="faq-list">
-      <div><dt>Do you ship overseas?</dt> <dd>Yes, by air or by sea. Sea is slower but costs less for big orders. Message us on WhatsApp with what you'd like and your country, and we'll send you a shipping quote.</dd></div>
-      <div><dt>Can't come to the shop?</dt> <dd>We can send your order with Gojek or Grab. Message us on <a href="https://wa.me/6287862236936" target="_blank" rel="noopener">WhatsApp</a> or send us a DM on <a href="https://instagram.com/madjubatik" target="_blank" rel="noopener">Instagram</a>.</dd></div>
-      <div><dt>How do I order?</dt> <dd>Message us on WhatsApp at <a href="https://wa.me/6287862236936" target="_blank" rel="noopener">+62 878-6223-6936</a>. Tell us what you're looking for and we'll send photos of what's in stock.</dd></div>
-      <div><dt>How do I pay?</dt> <dd>Most customers pay by bank transfer or with Wise.</dd></div>
-      <div><dt>How wide is the fabric?</dt> <dd>Batik cotton and batik rayon are 112–115&nbsp;cm wide. Rayon voile is 140&nbsp;cm wide.</dd></div>
-    </dl>
+    <div class="faq-lang" data-lang="id" lang="id" hidden>
+      <div class="faq-head">
+        <div class="lang-sw" role="group" aria-label="Language / Bahasa"><button type="button" data-to="en" aria-pressed="false" lang="en">EN</button><button type="button" data-to="id" aria-pressed="true">ID</button></div>
+        <h2 id="faq-h-id">Toko kain batik di Denp<em class="s">a</em>sar</h2>
+        <p>Madju Batik (Toko Madju) ada di Jl. Sulawesi No. 19, Denpasar, di seberang pintu masuk parkir Pasar Badung. Ada pertanyaan lain? <a href="https://wa.me/6287862236936?text=Halo%20Madju%2C%20saya%20mau%20tanya%20kain%20batik." target="_blank" rel="noopener">Tanya lewat WhatsApp</a>.</p>
+      </div>
+      <dl class="faq-list">
+        <div><dt>Jual kain apa saja?</dt> <dd>Kain batik katun, batik rayon, dan rayon voile, dijual per meter dan dipotong sesuai panjang yang Anda mau. Ada juga paket kain untuk quilting dan patchwork: strips (jelly roll), squares, minis, fat quarter, dan scraps.</dd></div>
+        <div><dt>Bisa untuk baju batik?</dt> <dd>Bisa. Batik katun cocok untuk kemeja dan kerajinan. Batik rayon lebih jatuh dan adem, cocok untuk dress, sarung, dan baju santai. Kami juga bisa membuatkan baju jadi, tapi ada minimal pemesanannya. <a href="https://wa.me/6287862236936?text=Halo%20Madju%2C%20saya%20mau%20tanya%20pembuatan%20baju%20jadi." target="_blank" rel="noopener">Tanya lewat WhatsApp</a>.</dd></div>
+        <div><dt>Tidak bisa datang ke toko?</dt> <dd>Pesan saja lewat WhatsApp di <a href="https://wa.me/6287862236936?text=Halo%20Madju%2C%20saya%20mau%20pesan%20kain%20batik." target="_blank" rel="noopener">0878-6223-6936</a> atau DM <a href="https://instagram.com/madjubatik" target="_blank" rel="noopener">Instagram @madjubatik</a>. Ceritakan kain yang Anda cari, nanti kami kirim foto stok yang ada. Setelah dibayar, pesanan diantar dengan Gojek atau Grab.</dd></div>
+        <div><dt>Bayarnya bagaimana?</dt> <dd>Di toko bisa bayar tunai atau transfer bank. Pesanan lewat WhatsApp dibayar dengan transfer bank. Dari luar negeri bisa pakai Wise.</dd></div>
+        <div><dt>Bisa kirim ke luar negeri?</dt> <dd>Bisa, lewat udara atau laut. Lewat laut lebih lama, tapi lebih murah untuk pesanan besar. Kirim pesan WhatsApp berisi pesanan dan negara tujuan, nanti kami kirim perkiraan ongkos kirimnya.</dd></div>
+        <div><dt>Berapa lebar kainnya?</dt> <dd>Batik katun dan batik rayon lebarnya 112–115&nbsp;cm. Rayon voile lebarnya 140&nbsp;cm.</dd></div>
+        <div><dt>Bisa pesan partai besar?</dt> <dd>Bisa, minimal 45 meter per motif. Pilih dari buku sampel di toko, atau minta foto motif lewat WhatsApp.</dd></div>
+        <div><dt>Kapan buka?</dt> <dd>Senin sampai Sabtu, 09.00–17.00. Minggu tutup. Saat hari raya kami bisa tutup, jadi cek <a href="https://maps.app.goo.gl/hnqm9AmitU88s37z7" target="_blank" rel="noopener">Google Maps</a> dulu sebelum datang.</dd></div>
+        <div><dt>Bisa tawar?</dt> <dd>Harga kami harga pas, jadi tidak perlu tawar-menawar.</dd></div>
+      </dl>
+    </div>
   </section>
 
   <!-- Visit -->
@@ -525,6 +555,7 @@ footer{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;mi
       <li><a href="#packs">Ready packs</a></li>
       <li><a href="#bulk">Bulk orders</a></li>
       <li><a href="#visit">Visit</a></li>
+      <li><a href="#questions" data-lang-to="id" lang="id">Bahasa Indonesia</a></li>
       <li><a href="https://instagram.com/madjubatik" target="_blank" rel="noopener">Instagram</a></li>
     </ul>
     <div class="foot-cols">
@@ -647,6 +678,14 @@ addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.run img')
   if(reduce||(navigator.connection&&navigator.connection.saveData))return;
   v.controls=false;
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){v.preload='auto';const p=v.play();if(p&&p.catch)p.catch(()=>{v.controls=true})}else v.pause()}),{rootMargin:'200px 0px'}).observe(v);})();
+
+/* Good to know: EN / ID switch */
+(function(){const sec=document.getElementById('questions');if(!sec)return;const panes=[...sec.querySelectorAll('.faq-lang')];
+  function show(l,focus){panes.forEach(p=>{p.hidden=p.dataset.lang!==l});
+    sec.querySelectorAll('.lang-sw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.to===l)));
+    if(focus){const b=sec.querySelector('.faq-lang[data-lang="'+l+'"] .lang-sw button[data-to="'+l+'"]');if(b)b.focus()}}
+  sec.addEventListener('click',e=>{const b=e.target.closest('.lang-sw button');if(b&&b.getAttribute('aria-pressed')!=='true')show(b.dataset.to,true)});
+  document.querySelectorAll('[data-lang-to]').forEach(a=>a.addEventListener('click',()=>show(a.dataset.langTo,false)));})();
 
 /* Visit: copy the address */
 (function(){const c=document.getElementById('v-copy'),addr='Madju Batik, Jl. Sulawesi No. 19, Dauh Puri Kangin, Denpasar Barat, Bali 80112';
