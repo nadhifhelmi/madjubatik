@@ -138,31 +138,40 @@ html:not(.js) .hero{height:100vh;height:100svh}
   html.js .win img{translate:20% 0}
 }
 
-/* ---------- The address holds, the shop passes beneath ---------- */
-.run{position:relative;z-index:2;background:var(--bg)}
-.run-head{position:sticky;top:0;z-index:2;background:var(--bg);padding-top:max(20px, env(safe-area-inset-top, 0px));padding-bottom:16px;
-  display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 32px}
-.run-head h2{font-size:12.4vw;line-height:.86;font-weight:500;letter-spacing:-0.035em;white-space:nowrap}
-.run-head p{font-size:var(--s-small);max-width:34ch;color:var(--muted);padding-bottom:1.2vw}
-.panel{min-height:76vh;min-height:76svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding-block:24px 40px}
-.panel img{width:min(38vw, calc((100svh - 12.4vw - 170px) * .8));aspect-ratio:4/5;object-fit:cover}
-.panel p{font-size:var(--s-small);max-width:52ch;text-align:center}
-.pair{display:flex;gap:16px}
-.panel .pair img{width:min(28vw, calc((100svh - 12.4vw - 170px) * .8))}
+/* ---------- Sulawesi 19: the shop in one row (laptop) or a 2 x 2 grid (phone), so the products follow right
+   after it and "What we sell" already shows at the bottom of the screen ---------- */
+.run{position:relative;z-index:2;background:var(--bg);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px 16px;padding:max(28px, env(safe-area-inset-top, 0px)) var(--gutR) 40px var(--gut)}
+.run-head{grid-column:1 / -1;display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 32px;padding:0 0 12px}
+.run-head h2{font-size:var(--s-display);line-height:.98}
+.run-head p{font-size:var(--s-small);max-width:34ch;color:var(--muted)}
+.run .panel{display:flex;flex-direction:column;gap:10px;padding:0}
+.run .panel:nth-of-type(4){grid-column:span 2}
+.run .panel img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.run .panel p{font-size:var(--s-small);color:var(--muted)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.run + .sell{padding-top:56px}
 @media (max-width:759px){
+  .run{grid-template-columns:1fr 1fr;gap:16px 12px;padding-bottom:24px}
   .run-head{grid-template-columns:1fr}
-  .run-head h2{font-size:17.5vw}
-  .run-head p{padding-bottom:0}
-  .panel{min-height:78svh;padding-block:16px 32px}
-  .panel img{width:min(80vw, calc((100svh - 17.5vw - 300px) * .8))}
+  .run-head h2{font-size:10vw}
+  .run .panel img{aspect-ratio:1 / 1}
+  .run .panel p{font-size:14px}
+  .run .panel:nth-of-type(4) p{text-align:center}
   .pair{gap:12px}
-  .panel .pair img{width:calc((100vw - var(--gut) - var(--gutR) - 12px) / 2)}
+  .run + .sell{padding-top:40px}
+  .sell-head h2{font-size:10vw}
 }
 
 /* ---------- What we sell: sticky photograph, active list ---------- */
 .sell{position:relative;z-index:2;background:var(--bg);padding-block:160px 140px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px}
 .sell-head{grid-column:7 / span 6;grid-row:1;margin-bottom:40px}
-.sell-head h2{font-size:var(--s-head);line-height:1.05;margin-bottom:12px}
+.sell-head h2{font-size:var(--s-display);line-height:.98;margin-bottom:12px}
+/* The heading is also a link: when it peeks at the bottom of the screen, a tap brings the whole section up */
+.h-jump{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.18em}
+.h-jump svg{width:.6em;height:.6em;flex:none;color:var(--accent);transition:transform .2s ease}
+.h-jump:hover svg{transform:translateY(4px)}
+#sell{scroll-margin-top:0}
 .sell-head p{max-width:46ch}
 .sell-fig{grid-column:1 / span 5;grid-row:1 / span 2;position:sticky;top:12vh;align-self:start;aspect-ratio:4/5;max-height:76vh;overflow:hidden;background:var(--field)}
 .sell-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
@@ -185,12 +194,15 @@ html.js .rows li:not(.on) .desc{display:none}
   .sell{padding-bottom:40px}
   .sell-list{padding-bottom:34vh}
 }
+/* Phones: a shorter photo and tighter rows, so the photo, Batik cotton's text and all seven names fit on one screen */
 @media (max-width:759px){
   .sell{display:block;padding-block:96px 96px}
-  .sell-fig{position:sticky;top:0;z-index:3;aspect-ratio:4/3;max-height:none;margin-inline:calc(var(--gut) * -1) calc(var(--gutR) * -1);height:auto}
-  .sell-head{margin-bottom:28px}
-  .sell-list{padding-top:20px}
-  .row{min-height:56px}
+  .sell-fig{position:sticky;top:0;z-index:3;aspect-ratio:16/9;max-height:none;margin-inline:calc(var(--gut) * -1) calc(var(--gutR) * -1);height:auto}
+  .sell-head{margin-bottom:20px}
+  .sell-list{padding-top:8px}
+  .rows li{padding-block:0}
+  .row{min-height:48px;padding-block:10px}
+  .desc{padding-bottom:10px}
 }
 
 /* ---------- Bulk orders ---------- */
@@ -385,7 +397,7 @@ footer{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;mi
   <!-- The address holds, the shop passes beneath -->
   <section class="run" aria-labelledby="run-h">
     <div class="run-head wrap">
-      <h2 id="run-h" translate="no">Sulawesi 19</h2>
+      <h2 id="run-h" translate="no">Sulaw<em class="s">e</em>si 19</h2>
       <p>Madju is the old spelling of maju: forward. You'll find it on our sign on Jalan Sulawesi, Denpasar's fabric street.</p>
     </div>
     <div class="panel wrap"><img decoding="async" class="rise" src="img/packs/shelf-red.webp" width="1050" height="1400" loading="lazy" alt="Shop shelves sorted by colour: blues on the top shelf, then reds, plums and pinks below"><p class="rise">Every wall is sorted by colour, so your blue is one look away.</p></div>
@@ -396,7 +408,7 @@ footer{position:relative;z-index:2;display:grid;grid-template-columns:1fr 1fr;mi
   <!-- What we sell -->
   <section class="sell wrap" id="sell" aria-labelledby="sell-h">
     <div class="sell-head">
-      <h2 id="sell-h">What we sell</h2>
+      <h2 id="sell-h"><a class="h-jump" href="#sell"><span>What we s<em class="s">e</em>ll</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a></h2>
       <p>Batik by the metre in three fabrics, packs cut for patchwork, and bulk orders.</p>
     </div>
     <div class="sell-fig" aria-hidden="true">
@@ -624,16 +636,21 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!sd)addEventListener('scroll',tick,{passive:true});
 })();
 
-/* Step inside: a slow glide into the shop instead of a jump */
-(function(){const a=document.querySelector('.hero-hint'),run=document.querySelector('.run');if(!a||!run)return;
-  a.addEventListener('click',e=>{if(reduce)return;e.preventDefault();
-    const el=document.documentElement,old=el.style.scrollBehavior,from=scrollY,d=run.getBoundingClientRect().top+scrollY-from,
-      dur=Math.min(2800,Math.max(1600,Math.abs(d)*1.1)),t0=performance.now();let stop=false;
+/* Step inside and the "What we sell" heading: one slow, even glide instead of a jump, the same speed in every
+   browser (the browser's own smooth scroll was too quick on phones). Phones glide slower than laptops. */
+(function(){
+  function glide(target){const el=document.documentElement,old=el.style.scrollBehavior,from=scrollY,
+      d=target.getBoundingClientRect().top+scrollY-from,phone=innerWidth<760,
+      dur=phone?Math.min(3600,Math.max(1500,Math.abs(d)*1.5)):Math.min(2800,Math.max(1100,Math.abs(d)*1.1)),t0=performance.now();let stop=false;
     const halt=()=>{stop=true};['wheel','touchstart','keydown'].forEach(t=>addEventListener(t,halt,{once:true,passive:true}));
     el.style.scrollBehavior='auto';
     requestAnimationFrame(function step(now){if(stop){el.style.scrollBehavior=old;return}
       const q=Math.min(1,(now-t0)/dur),ez=q<.5?4*q*q*q:1-Math.pow(-2*q+2,3)/2;scrollTo(0,from+d*ez);
-      if(q<1)requestAnimationFrame(step);else el.style.scrollBehavior=old});});
+      if(q<1)requestAnimationFrame(step);else el.style.scrollBehavior=old});
+    return dur}
+  window.mbGlide=glide;
+  [['.hero-hint','.run'],['.h-jump','#sell']].forEach(([a,t])=>{const link=document.querySelector(a),target=document.querySelector(t);
+    if(link&&target)link.addEventListener('click',e=>{if(reduce)return;e.preventDefault();glide(target)})});
 })();
 
 /* Load and decode the photos right under the opening before the first scroll, so it doesn't stutter */
@@ -670,6 +687,8 @@ addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.run img')
     if(k<cur){if(tops[cur]<=line+60)return;k=0;tops.forEach((t,i)=>{if(t<=line+60)k=i});}
     set(k);}
   addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(pick)},{passive:true});
+  /* A "What we sell" link lands on the section with Batik cotton open, and the scroll picker waits until the jump ends */
+  document.querySelectorAll('a[href="#sell"]').forEach(a=>a.addEventListener('click',()=>{quiet=performance.now()+(innerWidth<760?3800:3000);set(0)}));
 })();
 
 /* Napkin boxes: the loop loads and plays only while it is on screen. Reduced motion or data saver: it stays a
