@@ -139,7 +139,7 @@ html:not(.js) .hero{height:100vh;height:100svh}
 }
 
 /* ---------- Sulawesi 19: the shop in one row (laptop) or a 2 x 2 grid (phone), so the products follow right
-   after it and "What we sell" already shows at the bottom of the screen ---------- */
+   after it. The photos shrink on short screens so "What we sell" always shows at the bottom after Step inside ---------- */
 .run{position:relative;z-index:2;background:var(--bg);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
   gap:12px 16px;padding:max(28px, env(safe-area-inset-top, 0px)) var(--gutR) 40px var(--gut)}
 .run-head{grid-column:1 / -1;display:grid;grid-template-columns:1fr auto;align-items:end;gap:8px 32px;padding:0 0 12px}
@@ -147,19 +147,20 @@ html:not(.js) .hero{height:100vh;height:100svh}
 .run-head p{font-size:var(--s-small);max-width:34ch;color:var(--muted)}
 .run .panel{display:flex;flex-direction:column;gap:10px;padding:0}
 .run .panel:nth-of-type(4){grid-column:span 2}
-.run .panel img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.run .panel img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;max-height:max(150px, calc(100svh - 372px))}
+.run .panel:nth-of-type(4) p{text-align:center}
+.run .pair img:last-child{object-position:50% 90%} /* keep the ginger cat's face in view when the photo is cropped */
 .run .panel p{font-size:var(--s-small);color:var(--muted)}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .run + .sell{padding-top:56px}
 @media (max-width:759px){
-  .run{grid-template-columns:1fr 1fr;gap:16px 12px;padding-bottom:24px}
+  .run{grid-template-columns:1fr 1fr;gap:12px;padding-top:max(20px, env(safe-area-inset-top, 0px));padding-bottom:20px}
   .run-head{grid-template-columns:1fr}
   .run-head h2{font-size:10vw}
-  .run .panel img{aspect-ratio:1 / 1}
-  .run .panel p{font-size:14px}
-  .run .panel:nth-of-type(4) p{text-align:center}
+  .run .panel img{aspect-ratio:1 / 1;max-height:max(104px, calc((100svh - 470px) / 2))}
+  .run .panel p{font-size:13.5px;line-height:1.4}
   .pair{gap:12px}
-  .run + .sell{padding-top:40px}
+  .run + .sell{padding-top:32px}
   .sell-head h2{font-size:10vw}
 }
 
