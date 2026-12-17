@@ -664,32 +664,16 @@ addEventListener('load',()=>setTimeout(()=>document.querySelectorAll('.run img')
 /* What we sell: active list */
 (function(){
   const ul=document.querySelector('.rows'),lis=[...ul.children],imgs=[...document.querySelectorAll('.sell-fig img')];
-  let cur=Math.max(0,lis.findIndex(l=>l.classList.contains('on'))),quiet=0,tick=0;
+  let cur=Math.max(0,lis.findIndex(l=>l.classList.contains('on')));
   function set(i){if(i===cur)return;cur=i;
     lis.forEach((l,j)=>{const on=j===i;l.classList.toggle('on',on);l.querySelector('.row').setAttribute('aria-expanded',on)});
     imgs.forEach(im=>im.classList.toggle('on',im.dataset.k===lis[i].dataset.k));}
-  /* Click, keyboard focus and hover choose a row; the page then ignores scroll for a moment, so the rows moving
-     as one opens and another closes can't hand the choice straight back to the scroll picker. */
-  const byHand=i=>{quiet=performance.now()+250;set(i)};
-  lis.forEach((li,i)=>{const b=li.querySelector('.row');b.addEventListener('click',()=>byHand(i));b.addEventListener('focus',()=>byHand(i));});
-  /* Hover counts only when the mouse really moves. Scrolling slides rows under a still cursor, and reacting to that
-     fought the scroll picker and made the list jump. */
-  if(matchMedia('(hover:hover)').matches){let mx=-1,my=-1;
-    ul.addEventListener('mousemove',e=>{if(e.clientX===mx&&e.clientY===my)return;mx=e.clientX;my=e.clientY;
-      const li=e.target.closest('.row')&&e.target.closest('li');if(li)byHand(lis.indexOf(li));});}
-  /* Scrolling opens the last row whose top has passed a line just below the middle of the screen. Only one row is
-     ever open, so every row's top is worked out as if all rows above it were closed; opening and closing rows then
-     can't move the line back and forth. Going back up waits 60px more, which soaks up any leftover shift. */
-  function pick(){tick=0;if(performance.now()<quiet)return;
-    const r=ul.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
-    const line=innerHeight*.54,tops=[];let y=r.top;
-    lis.forEach(l=>{tops.push(y);y+=l.offsetHeight-l.querySelector('.desc').offsetHeight});
-    let k=0;tops.forEach((t,i)=>{if(t<=line)k=i});
-    if(k<cur){if(tops[cur]<=line+60)return;k=0;tops.forEach((t,i)=>{if(t<=line+60)k=i});}
-    set(k);}
-  addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(pick)},{passive:true});
-  /* A "What we sell" link lands on the section with Batik cotton open, and the scroll picker waits until the jump ends */
-  document.querySelectorAll('a[href="#sell"]').forEach(a=>a.addEventListener('click',()=>{quiet=performance.now()+(innerWidth<760?3800:3000);set(0)}));
+  /* Only a click, a tap or keyboard focus opens a row. Hover and scrolling used to open rows too, but the list slides
+     under a still cursor after a jump (from "What we sell" or Step inside) and any small mouse move or scroll then
+     opened another row, so the list seemed to jump to Bulk orders or Fat quarter cuts on its own. */
+  lis.forEach((li,i)=>{const b=li.querySelector('.row');b.addEventListener('click',()=>set(i));b.addEventListener('focus',()=>set(i));});
+  /* A "What we sell" link lands on the section with Batik cotton open */
+  document.querySelectorAll('a[href="#sell"]').forEach(a=>a.addEventListener('click',()=>set(0)));
 })();
 
 /* Napkin boxes: the loop loads and plays only while it is on screen. Reduced motion or data saver: it stays a
